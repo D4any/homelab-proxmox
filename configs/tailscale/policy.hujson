@@ -1,0 +1,23 @@
+{
+	// Name the devices by their Tailscale IP (like aliases in Proxmox)
+	"hosts": {
+		"my-pc": "<MY_PC_TS_IP>",
+		"pve":   "<PVE_TS_IP>",
+	},
+
+	"grants": [
+		// My PC can administer Proxmox: web UI and SSH only
+		{"src": ["my-pc"], "dst": ["pve"], "ip": ["tcp:8006", "tcp:22"]},
+	],
+
+	// No "ssh" section: Tailscale SSH is not allowed, I keep my own sshd with keys
+
+	// Checked every time the policy is saved
+	"tests": [
+		{
+			"src":    "my-pc",
+			"accept": ["pve:8006", "pve:22"],
+			"deny":   ["pve:3128", "pve:80"],
+		},
+	],
+}

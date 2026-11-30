@@ -1,0 +1,19 @@
+# /etc/pve/firewall/cluster.fw (example, IPs replaced)
+
+[OPTIONS]
+
+enable: 1
+policy_in: DROP
+policy_out: ACCEPT
+
+[ALIASES]
+
+lan <LAN_SUBNET>
+ts-my-pc <MY_PC_TS_IP>
+
+[RULES]
+
+IN ACCEPT -source dc/ts-my-pc -dest <PVE_TS_IP> -p tcp -dport 8006 -log nolog # web admin (tailscale)
+IN SSH(ACCEPT) -source dc/ts-my-pc -dest <PVE_TS_IP> -log nolog # ssh (tailscale)
+IN ACCEPT -source dc/lan -dest <PVE_LAN_IP> -p tcp -dport 8006 -log nolog # web admin
+IN SSH(ACCEPT) -source dc/lan -dest <PVE_LAN_IP> -log nolog # ssh

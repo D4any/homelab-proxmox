@@ -1,0 +1,13 @@
+# Never commit secrets
+id_*
+!*.pub
+*.key
+*.pem
+*.env
+tfa.cfg
+priv/
+secrets/
+recovery*
+
+# Raw configs before anonymizing
+*.raw
