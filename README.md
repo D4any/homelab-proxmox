@@ -9,13 +9,15 @@ I had an old gaming PC I wasn't using anymore, so I thought why not turn it into
 - Proxmox firewall with a default DROP policy and logging of what gets blocked
 - Remote access with Tailscale, no port opened on my router, filtered by both Tailscale ACLs and the Proxmox firewall
 - Automatic security updates (Debian security only)
-- Network segmentation: a separate bridge for the VMs, with no IP on the host, behind a pfSense VM
+- Network segmentation: a separate VLAN aware bridge for the VMs behind a pfSense VM, with the host only in a management VLAN
 
 Still figuring out how I can monitor my Proxmox host.
 
 ## Problems I ran into
 
 **Tailscale was bypassing my firewall.** My rules only allowed the LAN, but the web UI was still reachable through Tailscale and nothing showed up in the logs. Looking at `iptables`, I saw that Tailscale adds its own chain before the Proxmox one and accepts everything coming from `tailscale0`. I turned that off with `--netfilter-mode=off` so the Proxmox firewall decides. [Details](docs/04-tailscale.md)
+
+**Reaching pfSense remotely.** pfSense only allows its web UI from the LAN side, and I was away with only Tailscale access to the host. Instead of opening the WAN or adding an admin VM, I created a management VLAN where only the host and pfSense have an IP, and I reach the web UI with an SSH tunnel. [Details](docs/05-network.md)
 
 **UFW or the Proxmox firewall.** I first wanted to use UFW, but both write rules in iptables and would overwrite each other. I kept only the Proxmox firewall. [Details](docs/03-firewall.md)
 
