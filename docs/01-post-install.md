@@ -4,7 +4,11 @@
 
 Out of the box Proxmox uses the enterprise repositories, which need a paid subscription, so updates failed with a 401 error. I disabled the enterprise repos (Proxmox and Ceph, I don't need Ceph on a single node) and added the no-subscription one.
 
-Proxmox doesn't install updates by itself, a daily job only checks what is available. I update with `apt full-upgrade` and not `apt upgrade`, because new kernels can need new dependencies.
+## Updates
+
+I saw that updates are not installed automatically. Proxmox only checks every night what is available. So I installed `unattended-upgrades` and focused it on Debian security updates only: [52unattended-upgrades-local](../configs/apt/52unattended-upgrades-local).
+
+Proxmox packages, the kernel and Tailscale stay manual. I update them with `apt full-upgrade` and not `apt upgrade`, because new kernels can need new dependencies. No automatic reboot, I choose when.
 
 ## Storage
 

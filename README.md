@@ -8,6 +8,8 @@ I had an old gaming PC I wasn't using anymore, so I thought why not turn it into
 - Hardened host: unused services disabled, only SSH and the web UI exposed, 2FA (TOTP), SSH with keys only
 - Proxmox firewall with a default DROP policy and logging of what gets blocked
 - Remote access with Tailscale, no port opened on my router, filtered by both Tailscale ACLs and the Proxmox firewall
+- Automatic security updates (Debian security only)
+- Network segmentation: a separate bridge for the VMs, with no IP on the host, behind a pfSense VM
 
 Still figuring out how I can monitor my Proxmox host.
 
@@ -25,5 +27,6 @@ Still figuring out how I can monitor my Proxmox host.
 2. [Hardening the host](docs/02-hardening.md)
 3. [Firewall](docs/03-firewall.md)
 4. [Tailscale](docs/04-tailscale.md)
+5. [Network](docs/05-network.md)
 
 Config examples are in [configs/](configs/). IPs, usernames and device names are replaced with placeholders.
